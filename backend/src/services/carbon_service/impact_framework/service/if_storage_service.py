@@ -91,7 +91,9 @@ class IFStorageService(IFService):
                 executor.submit(compute_metrics_for_chunk, chunk, i)
                 for i, chunk in enumerate(chunks)
             ]
-            concurrent.futures.wait(futures)
+            for future in futures:
+                # Raises the error of a chunk that failed
+                future.result()
 
         total_energy = sum(
             storage.total_energy_consumed for storage in storage_resources
