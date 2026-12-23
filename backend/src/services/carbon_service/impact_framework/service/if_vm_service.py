@@ -75,7 +75,9 @@ class IFVMService(IFService, ABC):
                 executor.submit(compute_metrics_for_chunk, chunk, i)
                 for i, chunk in enumerate(chunks)
             ]
-            concurrent.futures.wait(futures)
+            for future in futures:
+                # Raises the error of a chunk that failed
+                future.result()
         return vms
 
     def get_models_info(self, data):

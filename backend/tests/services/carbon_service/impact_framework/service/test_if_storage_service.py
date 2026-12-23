@@ -48,6 +48,15 @@ def test_run_engine_success(mock_parse_if_output, mock_run_if, mock_storage_1):
     assert result == [mock_storage_1]
 
 
+@patch.object(IFStorageService, "run_if", side_effect=ValueError("if-run failed"))
+def test_run_engine_raises_when_if_fails(_mock_run_if, mock_storage_1):
+    """
+    Test that a failed Impact Framework run is raised, not reported as zero emissions.
+    """
+    with pytest.raises(ValueError, match="if-run failed"):
+        IFStorageService(86400).run_engine([mock_storage_1])
+
+
 @patch.object(IFService, "get_models_info", autospec=True)
 def test_get_models_info(mock_super_get_models_info):
     """
