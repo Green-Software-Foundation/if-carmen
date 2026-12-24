@@ -17,7 +17,7 @@ azure-identity==1.15.0
 coverage==7.4.4
 robotframework==7.0
 robotframework-requests==0.9.7
-pyarrow==16.1.0
+pyarrow==26.0.1
 pandas==2.2.2
 pytest-asyncio==0.24.0
 pytest-xdist==2.5.0
